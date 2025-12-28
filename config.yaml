@@ -7,28 +7,45 @@ library: Beets.db
 directory: ../Beets
 
 plugins:
+  # Basic tag stuff
   - info
   - the
-  - inline
-  - web
-  - fuzzy
-  - duplicates
-  - unimported
   - importadded
-  - types
+  - embedart
+  - fetchart
+  - lyrics
+  - scrub
+  - rewrite
+  - albumtypes
+
+  # Added features
+  - fish
+  - fuzzy
+  - inline
   - edit
-  # - chroma # pyacoustid
+  - types
   - convert
-  - replaygain
+  - web
+
+  # Cleanup supplies
+  - duplicates
   - zero
+  - extrafiles
+
+  # Musicality / Tonal related stuff
   - autobpm
-  # - beatport # TODO Check back later once it's updated
-  # - beatport4 # TODO Check back later once it's updated
+  - replaygain
+  # - chroma # pyacoustid
+
+  # Tag sources
+  - fromfilename
+  # - beatport # TODO Check back later once it's updated, last wasted time date: 2025-12-28
+  - beatport4
+  # - bpsync
   - spotify
   - deezer
   - discogs
-  - embedart
-  - fetchart
+  # - musicbrainz
 
 include:
   - .configs/files.yaml
