@@ -10,48 +10,77 @@ convert:
     mp3:
       command: ffmpeg -i $source -c:a mp3 -b:a 320k $dest -y
   format: flac
-  no_convert: format:flac, format:mp3, format:aac
+  no_convert: format:flac, format:mp3, format:aac, format:opus
   auto: true
   delete_originals: true
   copy_album_art: true
   embed: true
 
-replaygain:
-  auto: true
-  backend: ffmpeg
-  # backend: gstreamer
-  overwrite: true
+# importadded:
+#   preserve_mtimes: true
+#   preserve_write_mtimes: true
 
-importadded:
-  preserve_mtimes: true
-  preserve_write_mtimes: true
+embedart:
+  auto: true
+  compare_threshold: 0
+  ifempty: false # Always embed art, even if one is already present
+  maxwidth: 1280
+  quality: 0 # Use default quality of the imaging tool
+  remove_art_file: false
+
+fetchart:
+  auto: true
+  sources:
+    - filesystem
+    - fetchart
+    - itunes
+    - amazon
+    - spotify
+    - "*"
+  minwidth: 1400
+  maxwidth: 0 # No maximum width
+  quality: 100 # Use maximum quality for fetched images
+  high_resolution: true
+  store_source: true # Store the source of the fetched art in the database as a flexible tag "art_source"
+
+lyrics:
+  auto: true
+  print: true
+  sources: "*"
+  synced: true
+
+albumtype:
+  types:
+    - single: Single
+    - ep: EP
+    - album: Album
+    - compilation: Compilation
+    - soundtrack: Soundtrack
+    - remix: Remix
+    - live: Live
+    - dj-mix: DJ Mix
+  bracket: "()"
+
+scrub:
+  auto: true
 
 zero:
   auto: true
-  fields: month day comments
+  fields: month day comments copyright
   omit_single_disc: true
   update_database: true
 
-lastgenre:
-  count: 3
-  source: track
+# lastgenre:
+#   count: 3
+#   source: track
+
+replaygain:
+  # backend: gstreamer
+  backend: ffmpeg
+  overwrite: true
 
 autobpm:
   auto: true
   overwrite: true
   beat_track_kwargs:
     start_bpm: 128
-
-embedart:
-  maxwidth: 1280
-  remove_art_file: false
-
-fetchart:
-  quality: 100
-  sources:
-    - filesystem
-    - itunes
-    - amazon
-    - spotify
-    - "*"
-  high_resolution: true
