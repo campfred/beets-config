@@ -20,7 +20,7 @@ edit:
     - title
     - genre
     - rating
-    - bpm
+    # - bpm
     - key
     - comments
     - lyrics
