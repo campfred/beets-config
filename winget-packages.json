@@ -21,6 +21,12 @@
 				},
 				{
 					"PackageIdentifier": "Python.Python.3.12"
+				},
+				{
+					"PackageIdentifier": "Justin025.OnTheSpot"
+				},
+				{
+					"PackageIdentifier": "ImageMagick.ImageMagick"
 				}
 			],
 			"SourceDetails": {
