@@ -178,7 +178,7 @@ cython_debug/
 *.patch
 *.db
 *.log
-*_token.json
+*_token.json*
 state.pickle
 rekordbox.xml
 Beets
@@ -188,3 +188,7 @@ Bandes sonores
 Compilations
 Mixes
 .stfolder
+desktop.ini
+.stignore
+.envrc
+.directory
