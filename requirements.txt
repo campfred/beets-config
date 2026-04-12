@@ -1,7 +1,8 @@
 ##
 # Main app
-beets~=2.0
-beets[beatport,discogs,autobpm,chroma,embedart,fetchart,lyrics,thumbnails,scrub,web]
+# beets[discogs,replaygain,autobpm,chroma,embedart,fetchart,lyrics,thumbnails,scrub]~=2.0
+# beets[discogs,replaygain,autobpm,chroma,embedart,fetchart,lyrics,thumbnails,scrub] @ git+https://github.com/beetbox/beets@master
+beets[discogs,autobpm,chroma,embedart,fetchart,lyrics,thumbnails,scrub] @ git+https://github.com/beetbox/beets@master
 
 # ##
 # # Cover art embedding
@@ -10,15 +11,15 @@ beets[beatport,discogs,autobpm,chroma,embedart,fetchart,lyrics,thumbnails,scrub,
 # pillow
 # Now using ImageMagick
 
-##
-# Web UI
-# Plugin : web
-flask
+# ##
+# # Web UI
+# # Plugin : web
+# flask
 
-##
-# Sonic fingerprinting
-# Plugin : chroma
-pyacoustid
+# ##
+# # Sonic fingerprinting
+# # Plugin : chroma
+# pyacoustid
 
 # ##
 # # BPM analysis
@@ -39,21 +40,27 @@ beets-beatport4 >=0.4.0
 beets-extrafiles
 
 ##
-# Lyrics backup app
-# Source : https://github.com/moehmeni/syncedlyrics
-syncedlyrics
+# Alternative / External libraries management
+# Plugin : beets-alternatives
+# Source : https://github.com/geigerzaehler/beets-alternatives
+beets-alternatives
+
+# ##
+# # Lyrics backup app
+# # Source : https://github.com/moehmeni/syncedlyrics
+# syncedlyrics
 
 ##
 # Tidal backup app
 # Source : https://github.com/exislow/tidal-dl-ng
-tidal-dl-ng
-tidal-dl-ng[gui]
+# tidal-dl-ng[gui]
+tiddl
 
-##
-# Qobuz backup app
-# Source : https://github.com/vitiko98/qobuz-dl
-qobuz-dl
+# ##
+# # Qobuz backup app
+# # Source : https://github.com/vitiko98/qobuz-dl
+# qobuz-dl
 
-##
-# OnTheSpot backup app
-git+https://github.com/justin025/onthespot
+# ##
+# # OnTheSpot backup app
+# git+https://github.com/justin025/onthespot
