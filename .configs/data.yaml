@@ -18,10 +18,16 @@ edit:
     - track
     - tracktotal
     - title
-    - genre
+    # - genre
+    - genres
     - rating
     # - bpm
     - key
+    - usages
+    - contexts
+      # - dj
+      # - car
+      # - shows
     - comments
     - lyrics
   albumfields:
@@ -34,5 +40,63 @@ edit:
     - cover_art_url
     - comp
     - year
-    - genre
+    # - genre
+    - genres
+    - usages
+    - contexts
+      # - dj
+      # - car
+      # - shows
     - comments
+
+item_fields:
+  first_albumartist: albumartist.split(",")[0].strip()
+  first_genre: genres[0].strip()
+  smart_label_and_catalog_for_path: |
+    result = ""
+    if len(label) > 0 and len(catalognum) > 0:
+      result += " @ "
+    if len(catalognum) > 0:
+      result += catalognum
+    if len(label) > 0:
+      result = label + result
+    return " [" + result + "]" if len(result) > 0 else ""
+  smart_disc_and_track_numbers: |
+    result = ""
+    if albumtype.lower().strip() not in ["single", "remix"]:
+      if disctotal > 1:
+        result += str(disc).zfill(len(str(disctotal))) if disctotal >= 10 else str(disc)
+      if disctotal > 1 and tracktotal > 1:
+        result += "-"
+      if tracktotal > 1:
+        result += str(track).zfill(len(str(tracktotal))) if tracktotal >= 10 else str(track)
+    return result + (" " if len(result) > 0 else "")
+  smart_track_artists_for_path: |
+    if albumtype.lower().strip() in ["single", "remix"]:
+      return ""
+    else:
+      return artist + " - "
+  genre_bucket: |
+    first_genre = genres[0].strip().lower()
+    genre_bucket = None
+    if "pop" in first_genre:
+      genre_bucket = "Pop"
+    elif "rock" in first_genre:
+      genre_bucket = "Rock"
+    elif "metal" in first_genre:
+      genre_bucket = "Metal"
+    elif "house" in first_genre:
+      genre_bucket = "House"
+    elif "disco" in first_genre:
+      genre_bucket = "Disco"
+    elif "trance" in first_genre:
+      genre_bucket = "Trance"
+    elif "electro" in first_genre or "bounce" in first_genre or "room":
+      genre_bucket = "Electro"
+    elif "hard" in first_genre and not ("rock" in first_genre or "metal" in first_genre):
+      genre_bucket = "Hard Dance"
+    elif "drum" in first_genre:
+      genre_bucket = "Drum & Bass"
+    elif "dub" in first_genre or "trap" in first_genre or "bass" in first_genre or "breaks" in first_genre or "downtempo" in first_genre:
+      genre_bucket = "Bass Music"
+    return genre_bucket.title()

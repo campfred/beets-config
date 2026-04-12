@@ -32,10 +32,10 @@ fetchart:
   auto: true
   sources:
     - filesystem
-    - fetchart
     - itunes
     - amazon
     - spotify
+    - lastfm
     - "*"
   minwidth: 1400
   maxwidth: 0 # No maximum width
@@ -45,8 +45,11 @@ fetchart:
 
 lyrics:
   auto: true
-  print: true
-  sources: "*"
+  # print: true
+  sources:
+    - lrclib
+    - musixmatch
+    - tekstowo
   synced: true
 
 albumtype:
@@ -81,6 +84,14 @@ replaygain:
 
 autobpm:
   auto: true
-  overwrite: true
+  force: true
   beat_track_kwargs:
     start_bpm: 128
+
+# bpmanalyser:
+#   auto: true
+#   dry-run: false
+#   write: true
+#   threads: "AUTO"
+#   force: true
+#   quiet: false

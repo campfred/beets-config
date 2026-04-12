@@ -6,6 +6,9 @@
 library: Beets.db
 directory: ../Beets
 
+play:
+  command: cliamp $args
+
 plugins:
   # Basic tag stuff
   - info
@@ -13,19 +16,22 @@ plugins:
   - importadded
   - embedart
   - fetchart
-  - lyrics
+  # - lyrics
   - scrub
   - rewrite
   - albumtypes
 
   # Added features
+  - play
   - fish
   - fuzzy
   - inline
   - edit
   - types
   - convert
-  - web
+  - alternatives
+  - smartplaylist
+  # - web
 
   # Cleanup supplies
   - duplicates
@@ -34,7 +40,8 @@ plugins:
 
   # Musicality / Tonal related stuff
   - autobpm
-  - replaygain
+  # - bpmanalyser
+  # - replaygain # TODO Check back later once it's install is fixed, last wasted time date: 2026-04-10
   # - chroma # pyacoustid
 
   # Tag sources
