@@ -192,3 +192,4 @@ desktop.ini
 .stignore
 .envrc
 .directory
+*.bak
