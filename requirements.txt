@@ -1,8 +1,12 @@
 ##
+# Dependancies
+pycairo # https://pygobject.gnome.org/getting_started.html#fedora-logo-fedora
+PyGObject
+
+##
 # Main app
 # beets[discogs,replaygain,autobpm,chroma,embedart,fetchart,lyrics,thumbnails,scrub]~=2.0
-# beets[discogs,replaygain,autobpm,chroma,embedart,fetchart,lyrics,thumbnails,scrub] @ git+https://github.com/beetbox/beets@master
-beets[discogs,autobpm,chroma,embedart,fetchart,lyrics,thumbnails,scrub] @ git+https://github.com/beetbox/beets@master
+beets[discogs,replaygain,autobpm,chroma,embedart,fetchart,lyrics,thumbnails,scrub] @ git+https://github.com/beetbox/beets@master
 
 # ##
 # # Cover art embedding
