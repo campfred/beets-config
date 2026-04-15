@@ -41,7 +41,7 @@ plugins:
   # Musicality / Tonal related stuff
   - autobpm
   # - bpmanalyser
-  # - replaygain # TODO Check back later once it's install is fixed, last wasted time date: 2026-04-10
+  - replaygain
   # - chroma # pyacoustid
 
   # Tag sources
