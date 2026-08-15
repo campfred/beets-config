@@ -64,13 +64,12 @@ beets-alternatives
 ##
 # Tidal backup app
 # Source : https://github.com/exislow/tidal-dl-ng
-# tidal-dl-ng[gui]
-tiddl
+git+https://github.com/OpenNerdz/tidekeeper.git#subdirectory=TIDALDL-PY[gui]
 
-# ##
-# # Qobuz backup app
-# # Source : https://github.com/vitiko98/qobuz-dl
-# qobuz-dl
+##
+# Qobuz backup app
+# Source : https://github.com/vitiko98/qobuz-dl
+qobuz-dl-ultimate
 
 # ##
 # # OnTheSpot backup app
