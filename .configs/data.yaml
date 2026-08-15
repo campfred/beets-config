@@ -1,10 +1,12 @@
 types:
   rating: int
   bpm: float
+  car: bool
 
 edit:
   itemfields:
     - albumartist
+    - composers
     - album
     - disc
     - disctotal
@@ -23,11 +25,7 @@ edit:
     - rating
     # - bpm
     - key
-    - usages
-    - contexts
-      # - dj
-      # - car
-      # - shows
+    - car
     - comments
     - lyrics
   albumfields:
@@ -47,7 +45,6 @@ edit:
       # - dj
       # - car
       # - shows
-    - comments
 
 item_fields:
   first_albumartist: albumartist.split(",")[0].strip()
