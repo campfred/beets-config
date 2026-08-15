@@ -37,6 +37,13 @@ replaygain:
 #   threads: "AUTO"
 #   force: true
 #   quiet: false
+
+openkeyscan:
+  auto: false
+  overwrite: true
+  clear_after_import: false
+  sequential: false
+
 # importadded:
 #   preserve_mtimes: true
 #   preserve_write_mtimes: true
