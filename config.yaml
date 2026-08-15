@@ -36,11 +36,12 @@ plugins:
   # Cleanup supplies
   - duplicates
   - zero
-  - extrafiles
+  # - extrafiles
 
   # Musicality / Tonal related stuff
-  - autobpm
+  # - autobpm
   # - bpmanalyser
+  - openkeyscan
   - replaygain
   # - chroma # pyacoustid
 

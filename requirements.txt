@@ -1,12 +1,13 @@
 ##
 # Dependancies
-pycairo # https://pygobject.gnome.org/getting_started.html#fedora-logo-fedora
-PyGObject
+# # pycairo # https://pygobject.gnome.org/getting_started.html#fedora-logo-fedora
+# # PyGObjectdnf search
+# librosa # Required for beets[autobpm]
+# resampy # Required for beets[autobpm]
 
 ##
 # Main app
-# beets[discogs,replaygain,autobpm,chroma,embedart,fetchart,lyrics,thumbnails,scrub]~=2.0
-beets[discogs,replaygain,autobpm,chroma,embedart,fetchart,lyrics,thumbnails,scrub] @ git+https://github.com/beetbox/beets@master
+beets[discogs,tidal,replaygain,chroma,embedart,fetchart,lyrics,thumbnails,scrub]
 
 # ##
 # # Cover art embedding

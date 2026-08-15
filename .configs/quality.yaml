@@ -16,6 +16,27 @@ convert:
   copy_album_art: true
   embed: true
 
+replaygain:
+  auto: true
+  parallel_on_import: false # When enabled, ReplayGain data isn't written to files during import (only in database) and need to use `beet write` to write the RG data to files.
+  # backend: gstreamer
+  backend: ffmpeg
+  overwrite: true
+  peak: "true" # ffmpeg only
+
+# autobpm:
+#   auto: false
+#   force: true
+#   beat_track_kwargs:
+#     start_bpm: 128
+
+# bpmanalyser:
+#   auto: true
+#   dry-run: false
+#   write: true
+#   threads: "AUTO"
+#   force: true
+#   quiet: false
 # importadded:
 #   preserve_mtimes: true
 #   preserve_write_mtimes: true
@@ -76,22 +97,3 @@ zero:
 # lastgenre:
 #   count: 3
 #   source: track
-
-replaygain:
-  # backend: gstreamer
-  backend: ffmpeg
-  overwrite: true
-
-autobpm:
-  auto: true
-  force: true
-  beat_track_kwargs:
-    start_bpm: 128
-
-# bpmanalyser:
-#   auto: true
-#   dry-run: false
-#   write: true
-#   threads: "AUTO"
-#   force: true
-#   quiet: false
