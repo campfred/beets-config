@@ -60,16 +60,11 @@ fetchart:
   auto: true
   sources:
     - filesystem
-    - itunes
-    - amazon
-    - spotify
-    - lastfm
-    - "*"
-  minwidth: 1400
-  maxwidth: 0 # No maximum width
-  quality: 100 # Use maximum quality for fetched images
+    - coverart
+    - albumart
   high_resolution: true
   store_source: true # Store the source of the fetched art in the database as a flexible tag "art_source"
+  # deinterlace: true # Enable if some DAP doesn't support progressive images
 
 lyrics:
   auto: true
