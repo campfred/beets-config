@@ -3,6 +3,11 @@ spotify:
   data_source_mismatch_penalty: 0.6
   # show_failures: false
 
+tidal:
+  # source_weight: 0.4
+  data_source_mismatch_penalty: 0.6
+  # show_failures: false
+
 # beatport:
 #   # source_weight: 0.8
 #   data_source_mismatch_penalty: 0.2
