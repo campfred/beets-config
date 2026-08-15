@@ -33,3 +33,13 @@ thumbnails:
   auto: true
   force: true
   dolphin: true
+
+smartplaylist:
+  auto: true
+  relative_to: ../Beets
+  playlist_dir: Listes
+  playlists:
+    - name: all-car.m3u
+      query: car:true
+    - name: car-disco.m3u
+      query: car:true genre_bucket::Disco
