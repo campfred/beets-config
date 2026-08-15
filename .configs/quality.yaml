@@ -2,19 +2,22 @@ convert:
   tmpdir: D:\Beets\.temp
   formats:
     flac:
-      command: ffmpeg -i $source $dest -y
+      command: ffmpeg -y -i '$source' '$dest'
     aiff:
-      command: ffmpeg -i $source -write_id3v2 1 $dest -y
-    aac:
-      command: ffmpeg -i $source -c:a aac -b:a 256k $dest -y
+      command: ffmpeg -y -i '$source' -vn -write_id3v2 1 '$dest'
+    m4a:
+      command: ffmpeg -y -i '$source' -vn -c:a libfdk_aac -movflags +faststart -b:a 256k '$dest'
     mp3:
-      command: ffmpeg -i $source -c:a mp3 -b:a 320k $dest -y
+      command: ffmpeg -y -i '$source' -vn -b:a 320k '$dest'
+    opus:
+      command: ffmpeg -y -i '$source' -c:a opus -b:a 256k '$dest'
   format: flac
-  no_convert: format:flac, format:mp3, format:aac, format:opus
+  no_convert: format:flac, format:mp3, format:m4a, format:opus
+  never_convert_lossy_files: true
   auto: true
   delete_originals: true
   copy_album_art: true
-  embed: true
+  # embed: true
 
 replaygain:
   auto: true
