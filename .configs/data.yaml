@@ -48,7 +48,7 @@ edit:
 
 item_fields:
   first_albumartist: albumartist.split(",")[0].strip()
-  first_genre: genres[0].strip()
+  first_genre: genres[0].strip() if genres else ""
   smart_label_and_catalog_for_path: |
     result = ""
     if len(label) > 0 and len(catalognum) > 0:
@@ -74,9 +74,11 @@ item_fields:
     else:
       return artist + " - "
   genre_bucket: |
-    first_genre = genres[0].strip().lower()
+    first_genre = genres[0].strip().lower() if genres else ""
     genre_bucket = None
-    if "pop" in first_genre:
+    if not first_genre:
+      genre_bucket = None
+    elif "pop" in first_genre:
       genre_bucket = "Pop"
     elif "rock" in first_genre:
       genre_bucket = "Rock"
@@ -88,7 +90,7 @@ item_fields:
       genre_bucket = "Disco"
     elif "trance" in first_genre:
       genre_bucket = "Trance"
-    elif "electro" in first_genre or "bounce" in first_genre or "room":
+    elif "electro" in first_genre or "bounce" in first_genre or "room" in first_genre:
       genre_bucket = "Electro"
     elif "hard" in first_genre and not ("rock" in first_genre or "metal" in first_genre):
       genre_bucket = "Hard Dance"
@@ -96,4 +98,4 @@ item_fields:
       genre_bucket = "Drum & Bass"
     elif "dub" in first_genre or "trap" in first_genre or "bass" in first_genre or "breaks" in first_genre or "downtempo" in first_genre:
       genre_bucket = "Bass Music"
-    return genre_bucket.title()
+    return genre_bucket.title() if genre_bucket else ""

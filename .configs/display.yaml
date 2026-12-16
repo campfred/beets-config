@@ -9,8 +9,8 @@ ui:
 
 per_disc_numbering: true
 
-format_item:  $artist   󰽰 $title |  $albumartist   󰀥 $album ($year) %if{$label,[󰴓 $label%if{$catalognum,    $catalognum}]} ($genres) | 󰆌 $contexts
-format_album:  $albumartist   󰀥 $album ($year) %if{$label,[󰴓 $label%if{$catalognum,    $catalognum}]}
+format_item: " $artist :  󰽰 $title ;   $albumartist :  󰀥 $album ($year) %if{$label,[󰴓 $label%if{$catalognum,    $catalognum}]} ($genres)"
+format_album: " $albumartist :  󰀥 $album ($year) %if{$label,[󰴓 $label%if{$catalognum,    $catalognum}]}"
 
 rewrite:
   artist ^Muzzy$: MUZZ
