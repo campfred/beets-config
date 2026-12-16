@@ -42,7 +42,7 @@ replaygain:
 #   quiet: false
 
 openkeyscan:
-  auto: false
+  auto: true
   overwrite: true
   clear_after_import: false
   sequential: false
