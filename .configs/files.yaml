@@ -25,8 +25,104 @@ alternatives:
       albumtype:album: Albums/%the{$first_albumartist}/$album%aunique{} ($year)$smart_label_and_catalog_for_path/$smart_disc_and_track_numbers$title
       default: Musique/%if{genre_bucket,$genre_bucket/$first_genre/}$year/$artist - $title
     formats: flac m4a mp3
-    # DJ mixes are included automatically; other tracks/albums need car:true. Also exclude extended versions.
-    query: "albumtype:dj-mix ^title::(?i)Extended$ , car:true ^title::(?i)Extended$" # ! Only set `car` at item level (no `--album` / `-a`). When set at album level, exclusion of extended versions won't work because `title` field doesn't exist as album field.
+    # Own art-embed step (independent of the main embedart.maxwidth) - without a cap, full-res
+    # source art can exceed FLAC's metadata block size limit and fail to write ("block is too long to write").
+    album_art_maxwidth: 1280
+    # Shared (via YAML anchor) with smartplaylist's car.m3u below, so that playlist mirrors exactly what's synced to the car.
+    # ! Only set `car` at item level (no `--album` / `-a`). When set at album level, exclusion of extended versions won't work because `title` field doesn't exist as album field.
+    # ! The exclusion below must be a *positive* title regex (not a negated
+    # ! one) so that it also evaluates to False for Album objects (which have
+    # ! no title field, i.e. an empty string) - a negated check is vacuously
+    # ! true for albums, which lets the plugin's album-level pass bypass it
+    # ! entirely and pull in every track (Extended/Instrumental included).
+    # ! Artists are matched via albumartist (quoted when multi-word, so shlex
+    # ! keeps the name as one token), not a bare term - a bare term also
+    # ! matches the per-track `artist` field, which pulled in individual
+    # ! remix/collab tracks from other artists' albums (e.g. a Cassian remix
+    # ! on an Anyma album), leaving those albums only partially synced.
+    # ! `^genres:Acapella` excludes tracks whose (multi-value) genres list
+    # ! contains "Acapella" (substring match, case-insensitive by default).
+    # ! Album objects also have a `genres` field, but with a DIFFERENT value
+    # ! than the item (e.g. album genres=['Orchestral'] while one track's
+    # ! genres=['Acapella']), so a negated genre check alone could suffer the
+    # ! same album-level bypass as `title` did. It's safe here only because
+    # ! the positive title regex above already forces album-level match to
+    # ! False unconditionally (Album has no `title`), which blocks the
+    # ! bypass regardless of what other clauses are added to the branch.
+    query: &car_query >-
+      car:true title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumtype:dj-mix title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      label:"Armada" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      label:Armind title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      label:mau5trap title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      label:AETERNA title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      label:"Experts Only" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      label:"Black Book" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      label:"Catch & Release" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      label:"Sweat It Out" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      label:Golden title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      label:Toolroom title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      label:Defected title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:deadmau5 title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:BSOD title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Kx5 title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Kaskade title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Alesso title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Dansyn title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"RÜFÜS DU SOL" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Cassian title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:KREAM title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:PLUS2 title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"John Summit" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Kasablanca title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Armin van Buuren" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:GAIA title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Rising Star" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Tiësto title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Claptone title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Mr. Belt & Wezol" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:WEISS title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:ESSEL title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Mau P" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Chris Lake" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:FISHER title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"James Hype" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:GENESI title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:MEDUZA title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Oliver Heldens" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Goshfather title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Purple Disco Machine" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"DE SOFFER" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Les Bisous" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:GoldFish title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Lost Frequencies" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Cloonee title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:D.O.D title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Reve title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Celleste title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:ANOTR title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Client Liaison" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Justice title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Caravan Palace" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Wolfgang Lohr" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Pisk title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"C@ In The H@" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Odd Chap" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Swingrowers title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Chalkeaters title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Stupendium title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Parov Stelar" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Angine de Poitrine" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Powerwolf title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Pendulm title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:"Sub Focus" title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Koven title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Netsky title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:1991 title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:MUZZ title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Wilkinson title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Dimension title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella ,
+      albumartist:Metrik title::(?i)^(?!.*(Extended|Instrumental)$).+$ ^genres:Acapella
     removable: true
 
 thumbnails:
@@ -39,7 +135,7 @@ smartplaylist:
   relative_to: ../Beets
   playlist_dir: Listes
   playlists:
-    - name: all-car.m3u
-      query: car:true
-    - name: car-disco.m3u
-      query: car:true genre_bucket::Disco
+    - name: car.m3u
+      query: *car_query
+    # - name: car-disco.m3u
+    #   query: car:true genre_bucket::Disco
