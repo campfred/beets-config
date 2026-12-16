@@ -64,7 +64,8 @@ beets-alternatives
 ##
 # Tidal backup app
 # Source : https://github.com/exislow/tidal-dl-ng
-git+https://github.com/OpenNerdz/tidekeeper.git#subdirectory=TIDALDL-PY[gui]
+# git+https://github.com/OpenNerdz/tidekeeper.git#subdirectory=TIDALDL-PY[gui]
+tidekeeper[gui]
 
 ##
 # Qobuz backup app
